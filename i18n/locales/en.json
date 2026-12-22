@@ -1,0 +1,294 @@
+{
+ "nav": {
+  "home": "Home",
+  "about": "About Jubaco",
+  "products": "Products",
+  "industries": "Industries",
+  "parts": "Parts & Support",
+  "services": "Services",
+  "news": "News & Insights",
+  "contact": "Contact",
+  "primary": "Primary",
+  "menu": "Menu",
+  "close": "Close",
+  "skip": "Skip to content",
+  "breadcrumb": "Breadcrumb"
+ },
+ "cta": {
+  "quote": "Request a Quote",
+  "explore": "Explore SEM Machinery",
+  "talk": "Talk to Our Team",
+  "exploreRange": "Explore Range",
+  "whatsapp": "Chat on WhatsApp",
+  "readMore": "Read More",
+  "contact": "Contact Our Team",
+  "parts": "Enquire About Parts",
+  "viewDetails": "View Details",
+  "requestInfo": "Request Information",
+  "exploreProducts": "Explore Products",
+  "exploreSem": "Explore SEM Equipment",
+  "quoteFor": "Request a quote for {name}",
+  "brochure": "Download Brochure",
+  "service": "Request Service Information"
+ },
+ "mega": {
+  "intro": "Machinery for construction, infrastructure and industry.",
+  "aboutSem": "About SEM",
+  "viewAll": "View all products"
+ },
+ "cat": {
+  "wheelLoaders": {
+   "name": "Wheel Loaders",
+   "line": "Loading and material handling.",
+   "apps": "Loading · Material handling · Construction · Quarry use"
+  },
+  "trackTypeTractors": {
+   "name": "Track Type Tractors",
+   "line": "Earthmoving and ground preparation.",
+   "apps": "Earthmoving · Ground preparation · Construction · Dozing operations"
+  },
+  "motorGraders": {
+   "name": "Motor Graders",
+   "line": "Grading and road surface preparation.",
+   "apps": "Road construction · Grading · Surface preparation · Infrastructure"
+  },
+  "soilCompactors": {
+   "name": "Soil Compactors",
+   "line": "Soil compaction for roads and foundations.",
+   "apps": "Soil compaction · Road construction · Railway applications · Industrial yards"
+  }
+ },
+ "home": {
+  "heroTitle": "Built to move what matters.",
+  "heroText": "Discover SEM machinery through Jubaco. Reliable equipment solutions for construction, infrastructure, earthmoving, and demanding industrial applications across Syria.",
+  "categoriesTitle": "Engineered for every challenge.",
+  "heroL1": "Built to move",
+  "heroL2": "what matters.",
+  "brandTitle": "Powering the work that builds tomorrow.",
+  "brandText": "SEM is a Caterpillar brand. Jubaco is its local dealership in Syria, connecting customers with SEM equipment and professional support.",
+  "whyTitle": "Performance that works as hard as you do.",
+  "why1": "Productive Performance",
+  "why2": "Operational Efficiency",
+  "why3": "Application Versatility",
+  "why4": "Long-Term Equipment Value",
+  "indTitle": "Built for the industries that build Syria.",
+  "advTitle": "Local knowledge. Industrial experience.",
+  "advText": "Jubaco is part of the Jubaili Group, an international energy and equipment solutions group with nearly five decades of experience. We work in Syria, with a customer-oriented approach and a relationship with Caterpillar and SEM.",
+  "partsTitle": "Your machine is only the beginning.",
+  "p1": "Parts Enquiries",
+  "p2": "Equipment Support",
+  "p3": "Customer Assistance",
+  "newsTitle": "Insights from the industry.",
+  "finalTitle": "Let's find the right machine for your next project.",
+  "finalText": "Tell us about your application, and our team will help you explore the right equipment solution."
+ },
+ "footer": {
+  "about": "Part of the Jubaili Group. SEM machinery dealer in Syria.",
+  "used": "Used Equipment",
+  "rental": "Equipment Rental",
+  "privacy": "Privacy policy"
+ },
+ "form": {
+  "demo": "Contact form (state demo)",
+  "name": "Full name",
+  "phone": "Phone",
+  "enquiryType": "Enquiry type",
+  "quote": "Request a quotation",
+  "parts": "Parts enquiry",
+  "submit": "Send enquiry",
+  "required": "This field is required.",
+  "success": "Thank you. Our team will contact you. You can also reach us on WhatsApp.",
+  "badEmail": "Enter a valid email address.",
+  "full_name": "Full name",
+  "company": "Company",
+  "email": "Email",
+  "enquiry_type": "Enquiry type",
+  "product_category": "Product category",
+  "message": "Message",
+  "machine_brand": "Machine brand",
+  "machine_model": "Machine model",
+  "serial_number": "Serial number",
+  "part": "Required part",
+  "details": "Additional details",
+  "equipment": "Required equipment",
+  "project_location": "Project location",
+  "duration": "Rental duration",
+  "start_date": "Start date",
+  "application": "Application",
+  "preferred_model": "Preferred model, if known",
+  "condition": "New or used",
+  "industry": "Industry",
+  "requirements": "Additional requirements",
+  "submit_contact": "Send Enquiry",
+  "submit_parts": "Submit Parts Enquiry",
+  "submit_rental": "Submit Rental Enquiry"
+ },
+ "about": {
+  "hero": "A legacy of experience. A vision for what's next.",
+  "intro": "Jubaco operates in Syria as part of the Jubaili Group, with nearly five decades of group experience. Jubaco is the authorized Cat dealer for Syria and also operates as an SEM machinery dealer.",
+  "journey": "Our journey",
+  "m1": "Jubaili Group heritage: nearly five decades",
+  "m2": "Authorized Cat dealer appointment in Syria: 2026",
+  "m3": "SEM dealership: existing business relationship",
+  "brands": "Our brands",
+  "catText": "Authorized Cat dealer relationship: Caterpillar machinery and solutions, genuine parts and support.",
+  "semText": "SEM machinery, SEM product families and Jubaco's SEM dealership.",
+  "commit": "Our commitment",
+  "c1": "Reliability",
+  "c2": "Customer relationships",
+  "c3": "Industrial productivity",
+  "c4": "Professional equipment solutions",
+  "c5": "Long-term value",
+  "market": "Connected to the industries of Syria",
+  "final": "Build your next project with Jubaco."
+ },
+ "sem": {
+  "hero": "SEM. A Caterpillar brand.",
+  "intro": "SEM machinery covers four equipment categories for earthmoving, loading, grading and compaction.",
+  "dealer": "Jubaco is the local SEM dealer in Syria, connecting customers with SEM equipment."
+ },
+ "products": {
+  "hero": "Find the machine for the job."
+ },
+ "catHero": {
+  "wheelLoaders": "Powerful loading. Confident performance.",
+  "trackTypeTractors": "Ground-breaking power. Controlled precision.",
+  "motorGraders": "Precision grading. Smoother roads ahead.",
+  "soilCompactors": "Solid ground. Lasting foundations."
+ },
+ "detail": {
+  "final": "Interested in this machine?",
+  "finalText": "Contact Jubaco for availability, specifications, and commercial information.",
+  "apps": "Applications",
+  "related": "Related products",
+  "specs": "Technical specifications",
+  "gallery": "Gallery",
+  "benefits": "Product benefits"
+ },
+ "industries": {
+  "hero": "The right equipment for every industry.",
+  "apps": "Typical applications",
+  "cats": "Relevant SEM categories"
+ },
+ "ind": {
+  "construction": {
+   "name": "Construction",
+   "intro": "Site preparation, loading and compaction for building projects."
+  },
+  "road": {
+   "name": "Road Infrastructure",
+   "intro": "Grading, compaction and earthmoving for road projects."
+  },
+  "mining": {
+   "name": "Mining",
+   "intro": "Loading and earthmoving in demanding mining environments."
+  },
+  "quarry": {
+   "name": "Quarry & Aggregates",
+   "intro": "Loading and material movement at quarries."
+  },
+  "handling": {
+   "name": "Material Handling",
+   "intro": "Moving and loading bulk material."
+  },
+  "industrial": {
+   "name": "Industrial Applications",
+   "intro": "Equipment for industrial facilities and yards."
+  }
+ },
+ "parts": {
+  "hero": "Keep your equipment ready for work.",
+  "intro": "Send us your machine details and the part you need. Our parts team will follow up.",
+  "why": "Why parts quality matters",
+  "whyText": "The right parts keep equipment working and reduce unplanned downtime.",
+  "process": "Parts enquiry process",
+  "s1": "Send your enquiry",
+  "s2": "Share machine details",
+  "s3": "Our team confirms",
+  "id": "Machine identification",
+  "idText": "Find the model and serial number on the machine plate. Choose CAT or SEM so we route your enquiry correctly."
+ },
+ "support": {
+  "hero": "Support that keeps your business moving."
+ },
+ "used": {
+  "hero": "The right equipment. The right investment."
+ },
+ "rental": {
+  "hero": "Flexible equipment solutions for your projects."
+ },
+ "svc": {
+  "intro": "Equipment support introduction",
+  "maint": "Maintenance and inspection enquiries",
+  "repair": "Repair support enquiries",
+  "tech": "Technical assistance",
+  "process": "Service enquiry process"
+ },
+ "news": {
+  "hero": "Knowledge that moves industry forward."
+ },
+ "contact": {
+  "hero": "Let's talk about your next project."
+ },
+ "quote": {
+  "hero": "Tell us what your project needs.",
+  "s1": "Equipment",
+  "s2": "Project",
+  "s3": "Contact",
+  "s4": "Review"
+ },
+ "faq": {
+  "hero": "Answers ready when you are."
+ },
+ "ui": {
+  "count": "{n} results",
+  "empty": "No results. Clear filters to see everything.",
+  "clear": "Clear Filters",
+  "search": "Search",
+  "pending": "Filter becomes active when verified product data is added",
+  "back": "Back",
+  "next": "Next",
+  "review": "Review request",
+  "send": "Submit request",
+  "consent": "I agree to the privacy policy.",
+  "next3": "Next steps",
+  "wa": "Continue on WhatsApp",
+  "ok": "Request received. Our team will contact you shortly.",
+  "fail": "We could not send this. Try again or use WhatsApp.",
+  "fix": "Check the highlighted fields.",
+  "application": "Application",
+  "faqq": "Questions?",
+  "all": "All",
+  "tbcAnswer": "Answer pending verification",
+  "sending": "Sending…"
+ },
+ "enq": {
+  "product": "Product Information",
+  "quote": "Request a Quotation",
+  "parts": "Parts Enquiry",
+  "service": "Service Enquiry",
+  "rental": "Rental Enquiry",
+  "used": "Used Equipment",
+  "general": "General Enquiry",
+  "new": "New",
+  "usedc": "Used"
+ },
+ "nc": {
+  "company": "Company News",
+  "sem": "SEM News",
+  "machinery": "Machinery",
+  "insights": "Industry Insights",
+  "apps": "Equipment Applications",
+  "maint": "Maintenance and Productivity"
+ },
+ "fc": {
+  "sem": "SEM Machinery",
+  "prod": "Product Information",
+  "parts": "Parts",
+  "services": "Services",
+  "rental": "Rental",
+  "used": "Used Equipment",
+  "quotes": "Quotations",
+  "general": "General Enquiries"
+ }
+}

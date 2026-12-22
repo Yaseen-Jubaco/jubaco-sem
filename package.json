@@ -1,0 +1,3 @@
+{ "name":"jubaco-sem","version":"1.0.0","private":true,"type":"module","license":"MIT",
+ "scripts":{"dev":"nuxt dev","build":"nuxt build","generate":"nuxt generate","preview":"nuxt preview"},
+ "dependencies":{"nuxt":"^3.14.0","vue":"^3.5.0","@directus/sdk":"^17.0.0","@nuxtjs/i18n":"^9.5.0","@nuxt/fonts":"^0.10.0"} }

@@ -1,0 +1,25 @@
+services:
+  app:
+    build:
+      context: .
+      target: development
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app
+      - /app/node_modules
+    environment:
+      NUXT_PUBLIC_SITE_URL: ${NUXT_PUBLIC_SITE_URL:-http://localhost:3000}
+      NUXT_PUBLIC_DIRECTUS_URL: ${NUXT_PUBLIC_DIRECTUS_URL:-}
+      NUXT_PUBLIC_DIRECTUS_TOKEN: ${NUXT_PUBLIC_DIRECTUS_TOKEN:-}
+      NUXT_DIRECTUS_SERVER_TOKEN: ${NUXT_DIRECTUS_SERVER_TOKEN:-}
+    networks:
+      - default
+      - frontline
+
+networks:
+  frontline:
+    external: true
+    name: frontline-test_default

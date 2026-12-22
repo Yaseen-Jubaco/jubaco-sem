@@ -1,0 +1,15 @@
+:root{
+  --sem-blue:#003B71; --sem-yellow:#FFD500; --white:#fff; --deep-navy:#071526; --charcoal:#202832; --grey-100:#F3F5F7;
+  --line-dark:rgb(255 255 255/.14); --line-light:rgb(7 21 38/.14);
+  --s1:4px;--s2:8px;--s3:16px;--s4:24px;--s5:32px;--s6:48px;--s7:64px;--s8:96px;--s9:128px;
+  --pad-x:20px; --section-y:56px; --radius:3px; --maxw:1280px;
+  --dur-micro:180ms; --dur-ui:300ms; --dur-reveal:700ms;
+  --ease-out:cubic-bezier(.22,1,.36,1); --ease-std:cubic-bezier(.4,0,.2,1);
+  --f-sans:'Inter',system-ui,sans-serif; --f-spec:'IBM Plex Sans',var(--f-sans);
+  --t-display:clamp(44px,7vw + 8px,96px); --t-h1:clamp(36px,4vw + 14px,72px); --t-h2:clamp(30px,2.4vw + 18px,48px);
+  --t-h3:clamp(24px,1vw + 18px,32px); --t-body:clamp(16px,.2vw + 15px,17px);
+}
+@media(min-width:768px){:root{--pad-x:32px;--section-y:64px}}
+@media(min-width:1024px){:root{--pad-x:64px;--section-y:96px}}
+@media(min-width:1440px){:root{--pad-x:80px;--section-y:128px}}
+:root:lang(ar){--f-sans:'Noto Sans Arabic','IBM Plex Sans Arabic',system-ui,sans-serif;--f-spec:'Noto Sans Arabic',sans-serif}
