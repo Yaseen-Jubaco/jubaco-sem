@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { normalizeProduct, normalizeCategory, normalizeSolution, parseNumericSpec, normalizeUnit } from '../server/utils/catalog.ts'
+import { normalizeProduct, normalizeCategory, normalizeSolution, parseNumericSpec, normalizeUnit, matchesNumericRange } from '../server/utils/catalog.ts'
 
 test('published rows are normalized and archived rows are excluded', () => {
   const published = normalizeProduct({
@@ -33,4 +33,11 @@ test('numeric spec parsing normalizes compatible units', () => {
   assert.deepEqual(parseNumericSpec('3.5 m³'), { value: 3.5, unit: 'm3' })
   assert.equal(parseNumericSpec('not available'), null)
   assert.equal(normalizeUnit('horsepower'), 'hp')
+})
+
+test('numeric range filtering rejects missing values and invalid bounds', () => {
+  assert.equal(matchesNumericRange(5500, '5000', '6000'), true)
+  assert.equal(matchesNumericRange(5500, '6000'), false)
+  assert.equal(matchesNumericRange(null, '1000'), false)
+  assert.equal(matchesNumericRange(5500, 'abc'), false)
 })

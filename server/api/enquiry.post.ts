@@ -11,14 +11,33 @@ const fieldLimits: Record<string, number> = {
 const allowedFields = Object.keys(fieldLimits).filter((field) => field !== 'kind' && field !== 'locale')
 const rateBuckets = new Map<string, { count: number; reset: number }>()
 
+const inCidr = (ip: string, cidr: string) => {
+  const [network, prefixText] = cidr.split('/')
+  const prefix = Number(prefixText)
+  if (!Number.isFinite(prefix) || prefix < 0 || prefix > 32) return false
+  const ipv4 = (value: string) => value.split('.').reduce((result, part) => ((result << 8) | Number(part)) >>> 0, 0)
+  const mask = prefix === 0 ? 0 : (0xffffffff << (32 - prefix)) >>> 0
+  return (ipv4(ip) & mask) === (ipv4(network) & mask)
+}
+
+const visitorIp = (event: Parameters<typeof getRequestHeader>[0]) => {
+  const socketIp = event.node.req.socket.remoteAddress || ''
+  const forwarded = getRequestHeader(event, 'x-forwarded-for')
+  const configured = useRuntimeConfig().trustedProxyCidrs || ''
+  const trustedCidrs = configured.split(',').map((item) => item.trim()).filter(Boolean)
+  const socketIsTrusted = trustedCidrs.some((cidr) => inCidr(socketIp.replace(/^::ffff:/, ''), cidr))
+  if (!socketIsTrusted || !forwarded) return socketIp || 'unknown'
+  const first = forwarded.split(',').map((item) => item.trim()).find((item) => item && !inCidr(item.replace(/^::ffff:/, ''), '10.0.0.0/8') &&
+    !inCidr(item.replace(/^::ffff:/, ''), '172.16.0.0/12') &&
+    !inCidr(item.replace(/^::ffff:/, ''), '192.168.0.0/16'))
+  return first || forwarded.split(',')[0]?.trim() || socketIp || 'unknown'
+}
+
 export default defineEventHandler(async (event) => {
   const body = await readBody<Record<string, unknown>>(event)
   if (body.website) return { ok: true }
 
-  const ip = getRequestHeader(event, 'x-forwarded-for')?.split(',')[0]?.trim()
-    || getRequestHeader(event, 'x-real-ip')
-    || event.node.req.socket.remoteAddress
-    || 'unknown'
+  const ip = visitorIp(event)
   const now = Date.now()
   const bucket = rateBuckets.get(ip) || { count: 0, reset: now + 60_000 }
   if (now > bucket.reset) { bucket.count = 0; bucket.reset = now + 60_000 }

@@ -35,3 +35,5 @@ html[dir="rtl"] .rtl-flip{transform:scaleX(-1)}
 .g{list-style:none;padding:0;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory}.g li{flex:0 0 min(80%,520px);scroll-snap-align:start}
 .spec-table{border-collapse:collapse;width:100%}.spec-table th,.spec-table td{padding:14px 8px;border-bottom:1px solid var(--line-light);text-align:start}.spec-table th{font-weight:500}.spec-table td{font-weight:700}
 .feature{padding:24px;border:1px solid var(--line-light);border-radius:var(--radius);margin-top:16px}.feature ul{margin-top:12px;padding-inline-start:24px}.feature li{margin-top:8px}
+:root,
+body{overflow-x:hidden}

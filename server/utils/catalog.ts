@@ -164,3 +164,13 @@ export function normalizeUnit(unit: string): string {
   if (normalized === 'm³' || normalized === 'm3' || normalized === 'cbm') return 'm3'
   return normalized
 }
+
+export function matchesNumericRange(value: number | null, minimum?: string, maximum?: string): boolean {
+  if (!minimum && !maximum) return true
+  if (value === null) return false
+  const min = minimum ? Number(minimum) : null
+  const max = maximum ? Number(maximum) : null
+  if (min !== null && !Number.isFinite(min)) return false
+  if (max !== null && !Number.isFinite(max)) return false
+  return (min === null || value >= min) && (max === null || value <= max)
+}

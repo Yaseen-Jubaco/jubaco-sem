@@ -7,6 +7,7 @@ export default defineNuxtConfig({
     directusReadToken: '',
     directusCreateToken: '',
     cachePurgeSecret: '',
+    trustedProxyCidrs: '',
     public: { siteUrl: '' }
   },
   i18n: {
