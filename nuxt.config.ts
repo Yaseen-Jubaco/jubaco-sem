@@ -2,7 +2,13 @@ export default defineNuxtConfig({
   compatibilityDate: '2024-11-01',
   modules: ['@nuxtjs/i18n', '@nuxt/fonts'],
   css: ['~/assets/css/tokens.css', '~/assets/css/base.css'],
-  runtimeConfig: { directusServerToken: '', public: { directusUrl: '', directusToken: '' } },
+  runtimeConfig: {
+    directusUrl: '',
+    directusReadToken: '',
+    directusCreateToken: '',
+    cachePurgeSecret: '',
+    public: { siteUrl: '' }
+  },
   i18n: {
     strategy: 'prefix_except_default', defaultLocale: 'en', baseUrl: process.env.NUXT_PUBLIC_SITE_URL || 'https://example.com', lazy: true, fallbackLocale: 'en', langDir: 'locales', restructureDir: 'i18n',
     detectBrowserLanguage: { useCookie: true, cookieKey: 'i18n_redirected', redirectOn: 'root' },

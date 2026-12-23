@@ -1,5 +1,5 @@
 # Jubaco SEM (Nuxt 3 + Directus)
-1. `cp .env.example .env`; set `NUXT_PUBLIC_DIRECTUS_URL`, `NUXT_PUBLIC_DIRECTUS_TOKEN` (read-only), `NUXT_DIRECTUS_SERVER_TOKEN` (create on `enquiries`), `NUXT_PUBLIC_SITE_URL`.
+1. `cp .env.example .env`; set `NUXT_DIRECTUS_URL`, `NUXT_DIRECTUS_READ_TOKEN` (read-only), `NUXT_DIRECTUS_CREATE_TOKEN` (create-only for `enquiries`), `NUXT_CACHE_PURGE_SECRET`, and `NUXT_PUBLIC_SITE_URL`.
 2. Create collections per `directus/SCHEMA.md`.  3. `npm i && npm run dev`.
 Without Directus the site runs on placeholders and the enquiry API returns dev-mode success.
 Drop official marks in `public/brand/` and enable the `<img>` in `components/DealerMark.vue`.
@@ -34,11 +34,11 @@ Open `http://localhost:3000`.
 The local Directus instance runs on host port `8057`.
 
 1. Copy `.env.example` to `.env`.
-2. Set `NUXT_PUBLIC_DIRECTUS_URL=http://host.docker.internal:8057`.
-3. Set both `NUXT_PUBLIC_DIRECTUS_TOKEN` and `NUXT_DIRECTUS_SERVER_TOKEN` to a Directus static token with read access.
+2. Set `NUXT_DIRECTUS_URL=http://host.docker.internal:8057`.
+3. Set `NUXT_DIRECTUS_READ_TOKEN` to a read-only content token and `NUXT_DIRECTUS_CREATE_TOKEN` to a create-only `enquiries` token.
 4. Run `docker compose up --build`.
 
-The app reads `sem_product_categories`, `sem_products`, and `sem_solutions` by the `AME_EN` / `AME_AR` locale values.
+The app reads published `sem_product_categories`, `sem_products`, and `sem_solutions` rows through Nuxt server routes. Browser code never receives Directus tokens.
 
 ## Licenses
 

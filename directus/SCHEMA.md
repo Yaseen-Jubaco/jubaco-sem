@@ -16,5 +16,5 @@ Every factual field has a sibling flag in a JSON field `verified` (e.g. `{"engin
 
 ## Roles
 - **Public**: READ published items of all content collections + `company`; **CREATE only** on `enquiries` (no read).
-- Server token (`NUXT_PUBLIC_DIRECTUS_TOKEN`) is read-only. Prefer proxying writes through a Nuxt server route in Phase 4 to add rate limiting/honeypot.
+- Content reads use `NUXT_DIRECTUS_READ_TOKEN` and are proxied through Nuxt server routes. Enquiry writes use a separate `NUXT_DIRECTUS_CREATE_TOKEN` create-only token.
 - Add a Directus Flow on `enquiries.create` to email contact@jubacocat.com.

@@ -6,5 +6,5 @@
 - Arabic: headlines + UI labels drafted; body paragraphs fall back to English until supplied (`fallbackLocale: en`)
 - Proposed copy (approve/replace): Track Type Tractors, Motor Graders, Soil Compactors heroes; FAQ hero; industry intros; parts/why-quality text; SEM page intro
 - Category claims (e.g. industry ↔ category links) are generic mappings in `data/company.ts`: confirm
-- Set `NUXT_PUBLIC_SITE_URL` (i18n SEO baseUrl) and `NUXT_DIRECTUS_SERVER_TOKEN` (create-only role for `enquiries`)
+- Set `NUXT_PUBLIC_SITE_URL` (i18n SEO baseUrl), `NUXT_DIRECTUS_READ_TOKEN` (read-only content role), `NUXT_DIRECTUS_CREATE_TOKEN` (create-only role for `enquiries`), and `NUXT_CACHE_PURGE_SECRET`
 - Contact/Quote forms: confirm required fields; consent text and privacy policy needed
