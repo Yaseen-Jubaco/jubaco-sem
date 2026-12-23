@@ -7,6 +7,19 @@ const route = useRoute(); const lp = useLocalePath(); const fallback = categorie
   c.slug.replace(/-tractors$/,'-tractor') === route.params.category ||
   c.slug.replace(/-compactors$/,'-compactor') === route.params.category
 )
+const oldCategorySlugs: Record<string,string> = {
+  'wheel-loaders':'wheel-loader',
+  'track-type-tractors':'track-type-tractor',
+  'motor-graders':'motor-grader',
+  'soil-compactors':'soil-compactor'
+}
+const oldCategory = oldCategorySlugs[String(route.params.category)]
+if (oldCategory) await navigateTo(`/products/${oldCategory}/${encodeURIComponent(String(route.params.id))}`, { redirectCode: 301 })
+if (/^\d+$/.test(String(route.params.id))) {
+  const numeric = await $fetch<{ data: any[] }>(`/api/catalog/product-by-id/${encodeURIComponent(String(route.params.id))}`)
+  const model = numeric.data?.[0]?.model
+  if (model) await navigateTo(`/products/${encodeURIComponent(String(route.params.category))}/${encodeURIComponent(model)}`, { redirectCode: 301 })
+}
 const { t } = useI18n()
 const { data: cmsCategories } = await useSemCategories()
 const cmsCategory = cmsCategories.value.find((c:any) => c.category_slug === route.params.category)
@@ -17,16 +30,9 @@ const k = computed(() => cmsCategory ? { slug:cmsCategory.category_slug, key:fal
     : null))
 if (!k.value) throw createError({ statusCode: 404, fatal: true })
 const { data: productData } = await useAsyncData(`product-${route.params.category}-${route.params.id}`, async () => {
-  if (!import.meta.client) return null
-  const id = Number(route.params.id)
-  const query = id
-    ? `filter[id][_eq]=${id}`
-    : `filter[source_id][_eq]=${encodeURIComponent(String(route.params.id))}`
-  const body = await $fetch<{data:any[]}>(`http://127.0.0.1:8057/items/sem_products?limit=1&${query}`, {
-    headers: { Authorization: 'Bearer jubaco-8d6719a4a07c40288001a95b8c787254' }
-  })
+  const body = await $fetch<{data:any[]}>(`/api/catalog/product-by-id/${encodeURIComponent(String(route.params.id))}`)
   return body.data?.[0] || null
-}, { server: false, default: () => null })
+}, { default: () => null })
 const product = computed(() => productData.value)
 const name = computed(() => product.value?.name || product.value?.model || (k.value?.name || t(`cat.${k.value?.key || 'wheelLoaders'}.name`)))
 const heroImage = computed(() => product.value?.images?.find((i:any) => i.role !== 'logo')?.url || product.value?.images?.[0]?.url)

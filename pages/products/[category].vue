@@ -1,6 +1,14 @@
 <script setup lang="ts">
 import { categories } from '~/data/company'
 const route = useRoute(); const lp = useLocalePath(); const { data: cmsCategories } = await useSemCategories()
+const oldCategorySlugs: Record<string,string> = {
+  'wheel-loaders':'wheel-loader',
+  'track-type-tractors':'track-type-tractor',
+  'motor-graders':'motor-grader',
+  'soil-compactors':'soil-compactor'
+}
+const oldCategory = oldCategorySlugs[String(route.params.category)]
+if (oldCategory) await navigateTo(`/products/${oldCategory}`, { redirectCode: 301 })
 const fallback = categories.find(c =>
   c.slug === route.params.category ||
   c.slug.replace(/-loaders$/,'-loader') === route.params.category ||
@@ -21,13 +29,9 @@ const isDetail = segments[0] === 'products' && /^\d+$/.test(segments[segments.le
 const detailId = isDetail ? segments[segments.length - 1] : ''
 const { data: detailProduct } = await useAsyncData(`detail-${detailId}`, async () => {
   if (!isDetail || !import.meta.client) return null
-  const response = await fetch(`http://127.0.0.1:8057/items/sem_products?limit=1&filter[id][_eq]=${detailId}`, {
-    headers: { Authorization: 'Bearer jubaco-8d6719a4a07c40288001a95b8c787254' }
-  })
-  if (!response.ok) return null
-  const body = await response.json() as {data:any[]}
+  const body = await $fetch<{ data: any[] }>(`/api/catalog/product-by-id/${encodeURIComponent(detailId)}`)
   return body.data?.[0] || null
-}, { server: false, default: () => null })
+}, { default: () => null })
 const detailName = computed(() => detailProduct.value?.name || detailProduct.value?.model)
 const detailImage = computed(() => detailProduct.value?.images?.find((i:any) => i.role !== 'logo')?.url || detailProduct.value?.images?.[0]?.url)
 const categoryImage = computed(() => mine.value[0]?.images?.find((i:any) => i.role !== 'logo')?.url || mine.value[0]?.images?.[0]?.url)
@@ -43,7 +47,7 @@ const categoryImage = computed(() => mine.value[0]?.images?.find((i:any) => i.ro
     <section v-if="detailProduct?.features?.length" class="section wrap"><h2 class="hd">{{ $t('detail.benefits') }}</h2><article v-for="(feature,i) in detailProduct.features" :key="i" class="feature"><h3>{{ feature.title }}</h3><ul><li v-for="(bullet,j) in feature.bullets" :key="j">{{ bullet }}</li></ul></article></section>
   </template>
   <template v-if="!isDetail">
-  <PageHero :title="k.name || $t(`catHero.${k.key}`)" :lead="k.name ? '' : $t(`cat.${k.key}.line`)" :photo="`SEM ${k.name || k.slug}, hero, working environment`" :image="categoryImage" :layout="({ 'wheel-loaders':'split', 'track-type-tractors':'split-rev', 'motor-graders':'wide', 'soil-compactors':'stack' } as any)[k.slug]" :crumbs="[{label:$t('nav.products'),to:'/products'}, {label:k.name || $t(`cat.${k.key}.name`)}]"/>
+  <PageHero :title="k.name || $t(`catHero.${k.key}`)" :lead="k.name ? '' : $t(`cat.${k.key}.line`)" :photo="`SEM ${k.name || k.slug}, hero, working environment`" :image="categoryImage" :layout="({ 'wheel-loader':'split', 'track-type-tractor':'split-rev', 'motor-grader':'wide', 'soil-compactor':'stack' } as any)[k.slug]" :crumbs="[{label:$t('nav.products'),to:'/products'}, {label:k.name || $t(`cat.${k.key}.name`)}]"/>
   <section class="section wrap"><h2 class="hd">{{ $t('detail.apps') }}</h2><p class="lead">{{ k.name ? '' : $t(`cat.${k.key}.apps`) }}</p></section>
   <section class="section grey"><div class="wrap"><div class="cols"><ProductCard v-for="(p,i) in (mine.length?mine:[null])" :key="i" :product="p" :slug="k.slug"/></div></div></section>
   <section class="section wrap"><h2 class="hd">{{ $t('detail.benefits') }}</h2><TbcField label="verified product benefits"/><br/><br/><h2 class="hd">{{ $t('detail.specs') }}</h2><SpecTable/></section>
